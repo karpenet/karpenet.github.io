@@ -4,11 +4,13 @@ jQuery(document).ready(function($){
 	//open/close lateral navigation
 	$('.cd-nav-trigger').on('click', function(event){
 		event.preventDefault();
-		//stop if nav animation is running 
+		//stop if nav animation is running
 		if( !isLateralNavAnimating ) {
-			if($(this).parents('.csstransitions').length > 0 ) isLateralNavAnimating = true; 
-			
+			if($(this).parents('.csstransitions').length > 0 ) isLateralNavAnimating = true;
+
+			var isOpen = $('body').hasClass('navigation-is-open');
 			$('body').toggleClass('navigation-is-open');
+			$(this).attr('aria-expanded', !isOpen);
 			$('.cd-navigation-wrapper').one('webkitTransitionEnd otransitionend oTransitionEnd msTransitionEnd transitionend', function(){
 				//animation is over
 				isLateralNavAnimating = false;
@@ -16,63 +18,12 @@ jQuery(document).ready(function($){
 		}
 	});
 
-    var $grid = $('.grid').isotope({
-        // set itemSelector so .grid-sizer is not used in layout
-        itemSelector: '.grid-item',
-        percentPosition: true,
-        masonry: {
-            // use element for option
-            columnWidth: '.grid-sizer',
-        }
-    });
+	//fade the fixed site title out once the page is scrolled (see body.page-scrolled in CSS)
+	var $window = $(window);
+	$window.on('scroll', function(){
+		$('body').toggleClass('page-scrolled', $window.scrollTop() > 100);
+	}).trigger('scroll');
 
-    $grid.imagesLoaded().progress( function() {
-        $grid.isotope('layout');
-    });
-
-    $('#filtr-container').on( 'click', 'li', function(e) {
-        e.preventDefault();
-        $('#filtr-container li').removeClass('active');
-        $(this).closest('li').addClass('active');
-        var filterValue = $(this).attr('data-filter');
-        $grid.isotope({ filter: filterValue });
-    });
-
-    $('.img-container').magnificPopup({
-
-        delegate: 'a',
-        type: 'image',
-        tLoading: 'Loading image #%curr%...',
-        closeOnContentClick: true,
-        mainClass: 'mfp-img-mobile',
-        gallery: {
-            enabled: true,
-            navigateByImgClick: true,
-            preload: [0,1] // Will preload 0 - before current, and 1 after the current image
-        },
-        image: {
-            tError: '<a href="%url%">The image #%curr%</a> could not be loaded.',
-            titleSrc: function(item) {
-                return item.el.attr('title');
-            }
-        },
-        zoom: {
-            enabled: true,
-            duration: 300, // don't foget to change the duration also in CSS
-            opener: function (element) {
-                return element.find('img');
-            }
-        }
-    });
-
-    window.MathJax = {
-        tex: {
-            inlineMath: [['$', '$'], ['\\(', '\\)']]
-        },
-        svg: {
-            fontCache: 'global'
-        }
-    };
 });
 
 
@@ -108,22 +59,11 @@ jQuery(document).ready(function($){
         });
         var i;
         a("a").on("click", function(a) {
+            if (a.metaKey || a.ctrlKey || a.shiftKey || a.altKey) return;
             return "" == this.href || null == this.href ? void a.preventDefault() : void(-1 == this.href.indexOf("#") && -1 == this.href.indexOf("mailto:") && -1 == this.href.indexOf("javascript:") && "_blank" != this.target && (a.preventDefault(), i = this.href, f.removeClass("loaded"), setTimeout(b, 250)))
         })
     })
 }(window.jQuery);
 
-$(function() {
-var selectedClass = "";
-$(".filter").click(function(){
-selectedClass = $(this).attr("data-rel");
-$("#gallery").fadeTo(100, 0.1);
-$("#gallery div").not("."+selectedClass).fadeOut().removeClass('animation');
-setTimeout(function() {
-$("."+selectedClass).fadeIn().addClass('animation');
-$("#gallery").fadeTo(300, 1);
-}, 300);
-});
-});
 
  

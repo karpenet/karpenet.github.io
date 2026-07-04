@@ -1,0 +1,22 @@
+{% comment %}
+  Shared page header. Usage:
+    {% include site-header.html %}                 - title only
+    {% include site-header.html show="tagline" %}  - homepage intro
+    {% include site-header.html show="post" %}     - post title + date
+{% endcomment %}
+<header class="site-header cf">
+    <div class="site-title"><a href="/">KARPE/DIEM/</a></div>
+    <div class="cf"></div>
+    {% if include.show == "tagline" %}
+    <div class="site-tagline">
+        <p>Hello! I'm <strong>Kedar Karpe.</strong><br/>I'm a graduate student at the<br/>GRASP Lab, University of Pennsylvania.</p>
+        <br/>
+        <p>I'm also the founder of <br/><a href="https://beeclust-mrsl.github.io">Beeclust Multi-Robot Systems Lab</a></p>
+    </div>
+    {% elsif include.show == "post" %}
+    <div class="site-tagline">
+        <h1>{{ page.title }}</h1>
+        <h6 class="date">{{ site.author.name }} | {{ page.date | date: "%d %b, %Y" }}</h6>
+    </div>
+    {% endif %}
+</header>

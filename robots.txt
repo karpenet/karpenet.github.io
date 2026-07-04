@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://karpenet.github.io/sitemap.xml
