@@ -65,5 +65,14 @@ jQuery(document).ready(function($){
     })
 }(window.jQuery);
 
+//the click handler above fades the page out before navigating; if the browser
+//then serves this page from the back/forward cache, it restores that faded-out
+//state and never re-runs the ready handlers, leaving a blank page.
+window.addEventListener('pageshow', function(event){
+    if (event.persisted) {
+        document.body.classList.add('loaded');
+    }
+});
+
 
  
