@@ -1,0 +1,51 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+
+{% if page.title %}
+<title>{{ page.title }} | {{ site.title }}</title>
+{% else %}
+<title>{{ site.title }}</title>
+{% endif %}
+
+{% assign page_description = page.description | default: page.desc | default: site.description %}
+<meta name="description" content="{{ page_description }}" />
+
+<!-- Open Graph -->
+<meta property="og:title" content="{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}" />
+<meta property="og:description" content="{{ page_description }}" />
+<meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+<meta property="og:type" content="website" />
+{% assign og_image = page.image | default: page.thumbnail | default: "/img/kedar-bg.jpg" %}
+<meta property="og:image" content="{{ site.url }}{{ og_image }}" />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+{% feed_meta %}
+
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+<link rel="stylesheet" href="/assets/css/style.css" media="screen" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+{% if page.layout == 'project' or page.layout == 'post' %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.1.0/github-markdown.min.css">
+{% endif %}
+
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Quicksand:wght@300;400;700&display=swap" rel="stylesheet">
+
+<script src="/scripts/modernizr.js"></script>
+
+<!-- Google Analytics -->
+{% if site.analytics.google %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.google }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // Don't count local development sessions.
+  if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+    gtag('config', '{{ site.analytics.google }}');
+  }
+</script>
+{% endif %}
+
+<noscript><style>body{opacity:1}</style></noscript>

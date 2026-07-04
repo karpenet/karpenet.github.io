@@ -1,4 +1,51 @@
-name: KARPE/DIEM/
+title: KARPE/DIEM/
+description: "Portfolio of Kedar Karpe — Robotics & AI Engineer"
+url: "https://karpenet.github.io"
+baseurl: ""
+timezone: America/New_York
+
+author:
+  name: Kedar Karpe
+  email: ppankti81@gmail.com
+  github: karpenet
+  linkedin_url: "https://in.linkedin.com/in/kedar-karpe-640b18118"
+
+analytics:
+  google: G-7V2SBP59EE
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+permalink: /posts/:title/
+
+# Portfolio projects live in _projects/ (one markdown file per project).
+# URLs stay /projects/<file-name>/.
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+# Layouts are assigned here so individual files don't have to repeat them.
+defaults:
+  - scope:
+      type: projects
+    values:
+      layout: project
+  - scope:
+      type: posts
+    values:
+      layout: post
+
 kramdown:
   input: GFM
   gfm_quirks: [paragraph_end]
+
+# Keep private notes and tooling out of the published site.
+# Overrides Jekyll's default exclude list, so the defaults are repeated here.
+exclude:
+  - notes
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules

@@ -1,0 +1,33 @@
+/*=================================*/
+/* Blog Post Styles
+/*=================================*/
+.post-meta {
+    color: #747474;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+}
+
+/*=================================*/
+/* Main landmark (replaces site-content section)
+/*=================================*/
+main.site-content {
+    clear: both;
+    display: block;
+}
+
+/*=================================*/
+/* Thumb images (fix for project grid)
+/*=================================*/
+.projects-feed .project .thumb {
+    overflow: hidden;
+}
+.projects-feed .project .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+.no-touch .projects-feed .project a:hover .thumb img {
+    transform: scale(1.03);
+}

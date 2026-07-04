@@ -1,0 +1,79 @@
+/*=================================*/
+/* Structure
+/*=================================*/
+
+.page-cont {
+    padding: 40px 20px;
+    width: 100%;
+}
+
+.page-cont img {
+    margin:40px 0;
+}
+.page-cont ul {
+  margin: 60px 0;
+}
+.page-cont  li {
+  list-style-type: disc;
+  margin-left: 60px;
+}
+
+.site-container {
+    margin: 0 auto;
+}
+.site-header,
+.page-desc {
+    padding: 40px 20px;
+    width: 100%;
+}
+
+.page-desc img {
+    margin:0px 0;
+}
+.page-desc ul {
+  margin: 60px 0;
+}
+.page-desc  li {
+  list-style-type: disc;
+  margin-left: 60px;
+}
+.row {
+    margin-top: 0px;
+}
+.site-content {
+    clear: both;
+}
+.site-content figure{
+    margin:10px 0px;
+    padding: 0;
+}
+.site-footer { padding: 40px 20px; }
+.right {
+    float: right;
+    margin: 0px 0px 40px 40px ;
+}
+.left {
+    float: left;
+    margin: 0px 40px 40px 0px ;
+}
+
+/*=================================*/
+/* Grid System
+/*=================================*/
+
+.row {
+  overflow: hidden;
+}
+.large-1, .large-2, .large-3, .large-4 {
+    width: 100%;
+    margin-bottom: 40px;
+}
+.large-1:nth-child(1n), .large-2:nth-child(1n), .large-3:nth-child(1n), .large-4:nth-child(1n) {
+    float: left;
+}
+.large-1:last-child, .large-2:last-child, .large-3:last-child, .large-4:last-child{
+    float: right;
+}
+
+
+

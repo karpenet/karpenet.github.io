@@ -1,0 +1,20 @@
+<a href="#cd-nav" class="cd-nav-trigger" aria-label="Toggle navigation" aria-expanded="false">Menu
+    <span class="cd-nav-icon"></span>
+    <svg x="0px" y="0px" width="54px" height="54px" viewBox="0 0 54 54" aria-hidden="true">
+        <circle fill="transparent" stroke="#90D4C5" stroke-width="2" cx="27" cy="27" r="25" stroke-dasharray="157 157" stroke-dashoffset="157"></circle>
+    </svg>
+</a>
+<div id="cd-nav" class="cd-nav">
+    <div class="cd-navigation-wrapper">
+        <div class="cd-half-block">
+            <nav aria-label="Primary navigation">
+                <ul class="cd-primary-nav">
+                    <li><a href="/" {% if page.url == '/' or page.url == '/index.html' %}class="selected"{% endif %}>Home</a></li>
+                    <li><a href="/blog/" {% if page.url contains 'blog' or page.url contains 'post' %}class="selected"{% endif %}>Blog</a></li>
+                    <li><a href="/about/" {% if page.url contains 'about' %}class="selected"{% endif %}>About</a></li>
+                    <li><a href="/photography/" {% if page.url contains 'photography' %}class="selected"{% endif %}>Photography</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>

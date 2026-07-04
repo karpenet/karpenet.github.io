@@ -1,0 +1,157 @@
+/***********************NEW***************************/
+.project_box_one {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  margin: 0 auto;
+  -webkit-transition: all ease-in-out 0.4s;
+  transition: all ease-in-out 0.4s;
+}
+.project_box_one img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-transition: all ease-in-out 0.4s;
+  transition: all ease-in-out 0.4s;
+}
+.project_box_one .product_info {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  padding: 30px 40px;
+  background-color: #fff;
+  -webkit-transition: all ease-in-out 0.4s;
+  transition: all ease-in-out 0.4s;
+  opacity: 0;
+}
+.project_box_one .product_info .product_info_text {
+  display: table;
+  table-layout: fixed;
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
+.project_box_one .product_info .product_info_text .product_info_text_inner {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: center;
+}
+.project_box_one .product_info .product_info_text .product_info_text_inner h4 {
+  color: #ffffff;
+  font-size: 14px;
+  text-transform: capitalize;
+  -webkit-transform: translateY(10px);
+  transform: translateY(10px);
+  -webkit-transition: all ease-in-out 0.4s;
+  transition: all ease-in-out 0.4s;
+  opacity: 0;
+  margin-bottom: 5px;
+}
+.project_box_one .product_info .product_info_text .product_info_text_inner i {
+  color: #ffffff;
+  font-size: 20px;
+  margin-bottom: 15px;
+  -webkit-transform: translateY(-10px);
+  transform: translateY(-10px);
+  -webkit-transition: all ease-in-out 0.4s;
+  transition: all ease-in-out 0.4s;
+  opacity: 0;
+}
+.project_box_one:hover img {
+  /* IE 9 */
+  -webkit-transform: scale(1.1);
+  /* Safari */
+  transform: scale(1.1);
+  /* Standard syntax */
+  -webkit-transition: all ease-in-out 0.4s;
+  transition: all ease-in-out 0.4s;
+}
+.project_box_one:hover .product_info {
+  opacity: .2;
+}
+.project_box_one:hover .product_info .product_info_text_inner h4 {
+  -webkit-transform: translateY(0);
+  transform: translateY(0);
+  opacity: 1;
+}
+.project_box_one:hover .product_info .product_info_text_inner i {
+  -webkit-transform: translateY(0);
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.mfp-title {
+  text-align: left;
+  line-height: 18px;
+  color: #ffffff;
+  word-wrap: break-word;
+  padding-right: 36px;
+  font-size: 14px;
+  text-transform: capitalize;
+}
+
+.gutters .grid-item {
+  margin-bottom: 30px;
+}
+
+/* Override GitHub Markdown CSS for light theme */
+.markdown-body {
+    background-color: #ffffff !important; /* Set background to white */
+    color: #24292e !important; /* Set text color to GitHub's default text color */
+}
+
+/* Ensure code blocks and other elements also use light theme colors */
+.markdown-body pre,
+.markdown-body code {
+    background-color: #f6f8fa !important; /* Light background for code blocks */
+    color: #24292e !important; /* Text color for code */
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+    text-decoration: none !important; /* Remove text underline */
+    border-bottom: none !important; /* Remove any bottom border */
+}
+
+.markdown-body th:first-of-type {
+    width: 50%;
+}
+.markdown-body th:nth-of-type(2) {
+    width: 50%;
+}
+
+.markdown-body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+.markdown-body table {
+    border: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+.markdown-body table tr {
+    background-color: #ffffff !important;
+    border-color: #ffffff !important;
+    border: #ffffff !important;
+}
+
+.markdown-body table td {
+    border: 1px solid #ffffff !important;
+}
+
+.markdown-body table tr {
+    border: 1px solid #ffffff !important;
+}
+
+.markdown-body table th {
+    border: 1px solid #ffffff !important;
+    border-bottom: 1px solid #000000 !important;
+}
+
